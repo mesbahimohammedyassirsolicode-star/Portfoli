@@ -501,7 +501,7 @@ document.getElementById("projectList").innerHTML = PROJECTS.map(function(p,i){
   var extra = "";
   if(p.link){
     extra = '<div><a class="live-link" href="'+p.link+'" target="_blank" rel="noopener noreferrer">'+esc(p.linkLabel)+' <span aria-hidden="true">&#8599;</span></a>'
-          + '<p class="signin-note">'+esc(p.note)+"</p></div>";
+          + (p.note ? '<p class="signin-note">'+esc(p.note)+"</p>" : "") + "</div>";
   }
   return '<article class="project reveal'+(p.featured?" featured":"")+'"><div class="pnum" aria-hidden="true">'+n+'</div><div>'
        + '<p class="cat">'+esc(p.cat)+"</p><h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p>"
