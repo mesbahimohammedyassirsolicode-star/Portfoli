@@ -23,10 +23,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0c0e; --bg2:#101215; --panel:#14171b; --panel2:#191d22;
-  --line:#262b32; --line-soft:#1d2127;
+  --bg:#040811; --bg2:#07101e; --panel:#0a1622; --panel2:#0d1c2b;
+  --line:#1c2f42; --line-soft:#142636;
   --text:#f4f1ea; --muted:#a9aeb8; --faint:#7c828e;
-  --accent:#e2a458; --accent-ink:#1a1206; --clay:#c96f4a;
+  --accent:#6fea77; --accent-ink:#04140a; --clay:#58ba61;
   --radius:18px; --max:1180px;
 }
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ nav.main a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:60
 nav.main a:hover{color:var(--text);background:var(--panel)}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;
   text-decoration:none;padding:11px 18px;border-radius:999px;min-height:44px;white-space:nowrap}
-.cta:hover{background:#eeb26e}
+.cta:hover{background:#8df096}
 .menu-btn{display:none;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;
   width:44px;height:44px;font-size:20px;cursor:pointer;align-items:center;justify-content:center}
 .mobile-nav{display:none;border-top:1px solid var(--line-soft);padding:10px 24px 18px}
@@ -74,7 +74,7 @@ nav.main a:hover{color:var(--text);background:var(--panel)}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:999px;
   font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--panel)}
 .btn:hover{border-color:var(--faint)}
-.btn.primary{background:var(--text);color:#101215;border-color:var(--text)}
+.btn.primary{background:var(--text);color:#07101e;border-color:var(--text)}
 .btn.primary:hover{background:#fff}
 .hero-caption{margin-top:34px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
 
@@ -82,10 +82,10 @@ nav.main a:hover{color:var(--text);background:var(--panel)}
 .toolkit{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px;position:relative}
 .toolkit .tk-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .orbit{position:relative;height:340px;margin-top:10px}
-.ring{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border:1px dashed #333a44;border-radius:50%}
+.ring{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border:1px dashed #24405a;border-radius:50%}
 .ring.r1{width:300px;height:300px}.ring.r2{width:205px;height:205px;border-style:solid;border-color:var(--line-soft)}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#f0bc7c,var(--accent) 55%,#b97a33);color:var(--accent-ink);
+  background:radial-gradient(circle at 35% 30%,#a7f5ae,var(--accent) 55%,#3f9e4d);color:var(--accent-ink);
   display:flex;align-items:center;justify-content:center;text-align:center;font-family:Sora,sans-serif;font-weight:800;
   font-size:17px;line-height:1.25;padding:16px;box-shadow:0 18px 50px rgba(226,164,88,.28)}
 .node{position:absolute;transform:translate(-50%,-50%);background:var(--bg2);border:1px solid var(--line);border-radius:14px;
@@ -133,10 +133,10 @@ section{padding:88px 0;border-bottom:1px solid var(--line-soft);scroll-margin-to
 .project h3{font-size:clamp(23px,2.8vw,30px);margin:8px 0 12px}
 .project p{color:var(--muted);max-width:46em}
 .project .skills{margin-top:20px}
-.project.featured{border-color:#4a3a24;background:linear-gradient(150deg,#1b1712,var(--panel) 55%)}
+.project.featured{border-color:#1e4d2a;background:linear-gradient(150deg,#0a1f14,var(--panel) 55%)}
 .live-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--accent);color:var(--accent-ink);
   font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px;min-height:46px}
-.live-link:hover{background:#eeb26e}
+.live-link:hover{background:#8df096}
 .signin-note{margin-top:12px;font-size:14px;color:var(--faint)}
 
 /* approach */
