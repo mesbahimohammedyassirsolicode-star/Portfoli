@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Background variant A — Clean Navy Space (recommended): deep navy-black, subtle stars, one soft green aurora glow; no towers, terrain or grid. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -353,6 +354,15 @@ footer{background:rgba(4,8,17,.82)}
 }
 
 @media (max-width:640px){.contact-actions .btn{font-size:13.5px;padding:12px 16px}}
+
+/* ===== background variant A: Clean Navy Space ===== */
+#world-fallback{background:
+ radial-gradient(680px 520px at 72% 34%,rgba(111,234,119,.13),transparent 62%),
+ radial-gradient(1000px 700px at 50% -25%,rgba(19,48,34,.38),transparent 65%),#040811}
+section{background:rgba(4,8,17,.88)}
+section:nth-of-type(even){background:rgba(6,13,24,.85)}
+.contact{background:radial-gradient(760px 420px at 50% 120%,rgba(111,234,119,.10),transparent 65%),rgba(6,13,24,.88)}
+.toolkit{background:linear-gradient(160deg,rgba(13,28,43,.58),rgba(10,22,34,.50))}
 </style>
 </head>
 <body>
@@ -734,13 +744,13 @@ try {
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:"high-performance"});
   renderer.setClearColor(0x040811, 0);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x040811, 0.028);
+  scene.fog = new THREE.FogExp2(0x040811, 0.016);
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 120);
 
   const GREEN = 0x6fea77, GREEN2 = 0x58ba61, NAVY = 0x0d1c2b, LINE = 0x1c2f42;
   const world = new THREE.Group();
   scene.add(world);
-  scene.add(new THREE.AmbientLight(0x8df096, 0.55));
+  scene.add(new THREE.AmbientLight(0x8df096, 0.38));
   const key = new THREE.PointLight(GREEN, 60, 60); key.position.set(0, 4, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xa7f5ae, 1.2); rim.position.set(-6, 8, -4); scene.add(rim);
 
@@ -770,42 +780,26 @@ try {
   }
   world.add(core);
 
-  /* digital terrain / grid */
-  const grid = new THREE.GridHelper(90, 90, GREEN2, LINE);
-  grid.position.y = -3.4;
-  grid.material.transparent = true; grid.material.opacity = 0.34;
-  world.add(grid);
-  const terrainGeo = new THREE.PlaneGeometry(90, 90, 56, 56);
-  const pos = terrainGeo.attributes.position;
-  for(let i=0;i<pos.count;i++){
-    const x = pos.getX(i), y = pos.getY(i);
-    pos.setZ(i, Math.sin(x*0.28)*Math.cos(y*0.24)*0.55 + Math.sin((x+y)*0.12)*0.35);
+  /* soft backdrop glow sprites (background variant) */
+  function makeGlow(color, sx, sy, opacity, x, y, z){
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d");
+    const grad = g.createRadialGradient(128,128,0,128,128,128);
+    grad.addColorStop(0,"rgba(255,255,255,0.9)");
+    grad.addColorStop(0.35,"rgba(255,255,255,0.38)");
+    grad.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle = grad; g.fillRect(0,0,256,256);
+    const tex = new THREE.CanvasTexture(c);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, color, transparent:true, opacity, depthWrite:false, blending:THREE.AdditiveBlending}));
+    sp.scale.set(sx, sy, 1); sp.position.set(x,y,z); world.add(sp); return sp;
   }
-  terrainGeo.computeVertexNormals();
-  const terrain = new THREE.Mesh(terrainGeo,
-    new THREE.MeshBasicMaterial({color:LINE, wireframe:true, transparent:true, opacity:0.20}));
-  terrain.rotation.x = -Math.PI/2; terrain.position.y = -3.55;
-  world.add(terrain);
+  makeGlow(GREEN, 20, 13, 0.20, 2.4, 0.9, -7);
 
-  /* towers / nodes */
-  const towerCount = isMobile() ? 46 : 90;
-  const towerMat = new THREE.MeshStandardMaterial({color:NAVY, roughness:0.65, metalness:0.25});
-  const edgeMat = new THREE.LineBasicMaterial({color:GREEN2, transparent:true, opacity:0.5});
+  /* variant A: no terrain, no grid */
+
+  /* variant A: no towers */
   let seed = 7; const rand = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
-  for(let i=0;i<towerCount;i++){
-    const h = 0.7 + rand()*3.4, w = 0.35 + rand()*0.8;
-    const geo = new THREE.BoxGeometry(w, h, w);
-    const tower = new THREE.Mesh(geo, towerMat);
-    const angle = rand()*Math.PI*2, radius = 9 + rand()*20;
-    tower.position.set(Math.cos(angle)*radius, -3.4 + h/2, Math.sin(angle)*radius - 6);
-    tower.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
-    if(rand() > 0.55){
-      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07,10,10),
-        new THREE.MeshBasicMaterial({color:GREEN}));
-      tip.position.y = h/2 + 0.12; tower.add(tip);
-    }
-    world.add(tower);
-  }
+
 
   /* zone portals */
   const zoneDefs = [
@@ -815,11 +809,11 @@ try {
   const portals = zoneDefs.map((z,i)=>{
     const g = new THREE.Group();
     const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1,0.045,12,90),
-      new THREE.MeshBasicMaterial({color:GREEN, transparent:true, opacity:0.8}));
+      new THREE.MeshBasicMaterial({color:GREEN, transparent:true, opacity:0.18}));
     const inner = new THREE.Mesh(new THREE.TorusGeometry(1.65,0.025,10,80),
-      new THREE.MeshBasicMaterial({color:GREEN2, transparent:true, opacity:0.55}));
+      new THREE.MeshBasicMaterial({color:GREEN2, transparent:true, opacity:0.12}));
     const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.3),
-      new THREE.MeshStandardMaterial({color:GREEN, emissive:GREEN, emissiveIntensity:1.2}));
+      new THREE.MeshStandardMaterial({color:GREEN, emissive:GREEN, emissiveIntensity:0.75}));
     g.add(ring, inner, beacon);
     g.position.set(z.x,z.y,z.z);
     world.add(g);
@@ -827,7 +821,7 @@ try {
   });
 
   /* particles + data streams */
-  const pCount = isMobile() ? 900 : 2600;
+  const pCount = isMobile() ? 350 : 900;
   const pGeo = new THREE.BufferGeometry();
   const pPos = new Float32Array(pCount*3);
   for(let i=0;i<pCount;i++){
@@ -837,17 +831,17 @@ try {
   }
   pGeo.setAttribute("position", new THREE.BufferAttribute(pPos,3));
   const particles = new THREE.Points(pGeo,
-    new THREE.PointsMaterial({color:GREEN, size:0.04, transparent:true, opacity:0.75}));
+    new THREE.PointsMaterial({color:0xd7ecd9, size:0.035, transparent:true, opacity:0.5}));
   world.add(particles);
 
-  const streamCount = isMobile() ? 130 : 320;
+  const streamCount = 0;
   const sGeo = new THREE.BufferGeometry();
   const sPos = new Float32Array(streamCount*3);
   const sSeed = new Float32Array(streamCount);
   for(let i=0;i<streamCount;i++) sSeed[i] = rand();
   sGeo.setAttribute("position", new THREE.BufferAttribute(sPos,3));
   const streams = new THREE.Points(sGeo,
-    new THREE.PointsMaterial({color:0xa7f5ae, size:0.07, transparent:true, opacity:0.9}));
+    new THREE.PointsMaterial({color:0xa7f5ae, size:0.05, transparent:true, opacity:0.3}));
   world.add(streams);
 
   /* camera path through zones */
